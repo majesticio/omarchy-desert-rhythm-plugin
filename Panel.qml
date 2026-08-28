@@ -6,8 +6,8 @@ import qs.Ui
 
 Panel {
   id: root
-  moduleName: "majesticio.desert-weather"
-  ipcTarget: "majesticio.desert-weather"
+  moduleName: "io.github.majesticio.desert-weather"
+  ipcTarget: "io.github.majesticio.desert-weather"
   manageIpc: false
 
   property var anchorItem: null

@@ -36,13 +36,13 @@ omarchy plugin add https://github.com/majesticio/omarchy-desert-rhythm-plugin --
 Omarchy places it in the center section by default. Move it whenever you like:
 
 ```bash
-omarchy bar move majesticio.desert-weather --section center --after omarchy.weather
+omarchy bar move io.github.majesticio.desert-weather --section center --after omarchy.weather
 ```
 
 ## Remove
 
 ```bash
-omarchy plugin remove majesticio.desert-weather
+omarchy plugin remove io.github.majesticio.desert-weather
 ```
 
 ## Security

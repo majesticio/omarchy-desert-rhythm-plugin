@@ -4,7 +4,7 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "majesticio.desert-weather"
+  moduleName: "io.github.majesticio.desert-weather"
 
   function injectPanel() {
     var target = panelLoader.item
