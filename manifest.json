@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "majesticio.desert-rhythm",
   "name": "Desert Rhythm",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "majesticio",
-  "description": "A time-aware desert sun widget with Santa Fe theme shortcuts",
+  "description": "A time-aware desert status widget with weather and Santa Fe shortcuts",
   "kinds": [
     "bar-widget"
   ],
@@ -13,7 +13,7 @@
   },
   "barWidget": {
     "displayName": "Desert Rhythm",
-    "description": "Time-aware sun phase, wallpaper cycling, night light, and weather status",
+    "description": "Time-aware desert phase with weather, wallpaper, and night-light controls",
     "category": "Info",
     "allowMultiple": false,
     "defaultSection": "center"

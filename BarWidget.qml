@@ -5,9 +5,9 @@ import qs.Ui
 
 // A quiet, time-aware companion for the Santa Fe theme.
 //
-// Left click:   cycle the active theme wallpaper
+// Left click:   open the existing Omarchy weather panel
 // Middle click: toggle Omarchy night light
-// Right click:  show the current Omarchy weather status
+// Right click:  cycle the active theme wallpaper
 BarWidget {
   id: root
   moduleName: "majesticio.desert-rhythm"
@@ -23,14 +23,13 @@ BarWidget {
   }
 
   readonly property string glyph: {
-    if (hour >= 5 && hour < 8) return ""
-    if (hour >= 8 && hour < 17) return ""
-    if (hour >= 17 && hour < 20) return ""
-    return ""
+    if (hour >= 5 && hour < 8) return "◐"
+    if (hour >= 8 && hour < 17) return "☀"
+    if (hour >= 17 && hour < 20) return "◑"
+    return "☾"
   }
 
-  readonly property string hint: phase
-    + " · left: wallpaper · middle: night light · right: weather"
+  readonly property string hint: "Open weather · middle: night light · right: wallpaper"
 
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
@@ -41,23 +40,23 @@ BarWidget {
     onDateChanged: root.now = date
   }
 
-  BarIconButton {
+  WidgetButton {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: root.glyph
+    text: root.glyph + "  " + root.phase
     active: root.phase === "Golden hour"
-    slotSize: Style.bar.statusSlot
+    horizontalMargin: 9
     tooltipText: root.hint
 
     onPressed: function(b) {
       if (!root.bar) return
       if (b === Qt.LeftButton)
-        root.bar.run("omarchy theme bg next")
+        root.bar.run("omarchy-shell shell toggle omarchy.weather")
       else if (b === Qt.MiddleButton)
         root.bar.run("omarchy toggle nightlight")
       else if (b === Qt.RightButton)
-        root.bar.run("omarchy-notification-send \"$(omarchy-weather-status)\"")
+        root.bar.run("omarchy theme bg next")
     }
   }
 }

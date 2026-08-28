@@ -1,9 +1,9 @@
 # Desert Rhythm for Omarchy
 
-A small, time-aware bar widget designed as an optional companion to the
+A small, time-aware desert status widget designed as an optional companion to the
 [Santa Fe theme](https://github.com/majesticio/omarchy-santa-fe-theme).
 
-The widget follows the local clock through four visual phases:
+The labeled control follows the local clock through four visual phases:
 
 - Dawn
 - High desert day
@@ -14,9 +14,9 @@ The widget follows the local clock through four visual phases:
 
 | Input | Action |
 | --- | --- |
-| Left click | Cycle the active theme wallpaper |
+| Left click | Open the standard Omarchy weather panel |
 | Middle click | Toggle Omarchy night light |
-| Right click | Show the current Omarchy weather status |
+| Right click | Cycle the active theme wallpaper |
 
 ## Install
 
