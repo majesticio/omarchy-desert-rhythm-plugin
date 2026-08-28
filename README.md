@@ -30,7 +30,7 @@ fetched directly from wttr.in and refreshed every 15 minutes.
 Review the source, then install and enable it:
 
 ```bash
-omarchy plugin add https://github.com/majesticio/omarchy-desert-rhythm-plugin --enable --yes
+omarchy plugin add https://github.com/majesticio/omarchy-desert-rhythm-plugin --enable
 ```
 
 Omarchy places it in the center section by default. Move it whenever you like:
@@ -50,6 +50,15 @@ omarchy plugin remove io.github.majesticio.desert-weather
 Omarchy shell plugins run as user code inside the long-lived shell process.
 This plugin contains three QML files. It fetches weather data from wttr.in and
 only invokes Omarchy's night-light command for the documented right-click action.
+
+## Dependencies
+
+- Omarchy's Quattro shell plugin runtime
+- `curl`, used for read-only HTTPS requests to `wttr.in`
+- Network access to `https://wttr.in`
+
+The plugin has no installer hooks, background service, package installation, or
+privileged commands.
 
 ## License
 
