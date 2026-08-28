@@ -1,62 +1,76 @@
 import QtQuick
-import Quickshell
 import qs.Commons
 import qs.Ui
 
-// A quiet, time-aware companion for the Santa Fe theme.
-//
-// Left click:   open the existing Omarchy weather panel
-// Middle click: toggle Omarchy night light
-// Right click:  cycle the active theme wallpaper
 BarWidget {
   id: root
-  moduleName: "majesticio.desert-rhythm"
+  moduleName: "majesticio.desert-weather"
 
-  property date now: new Date()
-  readonly property int hour: now.getHours()
-
-  readonly property string phase: {
-    if (hour >= 5 && hour < 8) return "Dawn"
-    if (hour >= 8 && hour < 17) return "High desert day"
-    if (hour >= 17 && hour < 20) return "Golden hour"
-    return "Desert night"
+  function injectPanel() {
+    var target = panelLoader.item
+    if (!target) return
+    if ("bar" in target) target.bar = root.bar
+    if ("settings" in target) target.settings = root.settings
+    if ("anchorItem" in target) target.anchorItem = button
+    if ("hostWidget" in target) target.hostWidget = root
   }
 
-  readonly property string glyph: {
-    if (hour >= 5 && hour < 8) return "◐"
-    if (hour >= 8 && hour < 17) return "☀"
-    if (hour >= 17 && hour < 20) return "◑"
-    return "☾"
+  function refresh() {
+    if (panelLoader.item && panelLoader.item.refresh) panelLoader.item.refresh()
   }
 
-  readonly property string hint: "Open weather · middle: night light · right: wallpaper"
+  function togglePanel() {
+    if (panelLoader.item && panelLoader.item.toggle) panelLoader.item.toggle()
+  }
+
+  readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
+  readonly property bool popoutSwitchClosing: panelLoader.item
+    ? panelLoader.item.popoutSwitchClosing === true : false
+
+  function open() {
+    if (panelLoader.item && panelLoader.item.openFromHotkey) panelLoader.item.openFromHotkey()
+  }
+  function close() {
+    if (panelLoader.item && panelLoader.item.close) panelLoader.item.close()
+  }
+  function closeForPopoutSwitch() {
+    if (panelLoader.item && panelLoader.item.closeForPopoutSwitch)
+      panelLoader.item.closeForPopoutSwitch()
+  }
 
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
+  onBarChanged: injectPanel()
+  onSettingsChanged: injectPanel()
 
-  SystemClock {
-    id: clock
-    precision: SystemClock.Minutes
-    onDateChanged: root.now = date
+  Loader {
+    id: panelLoader
+    active: true
+    source: Qt.resolvedUrl("Panel.qml")
+    visible: false
+    onLoaded: {
+      root.injectPanel()
+      Qt.callLater(root.injectPanel)
+    }
   }
 
   WidgetButton {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: root.glyph + "  " + root.phase
-    active: root.phase === "Golden hour"
-    horizontalMargin: 9
-    tooltipText: root.hint
+    text: panelLoader.item ? panelLoader.item.barLabel : "◌  Weather"
+    active: root.opened
+    horizontalMargin: 10
+    tooltipText: panelLoader.item ? panelLoader.item.tooltipLabel : "Fetching desert conditions…"
 
     onPressed: function(b) {
-      if (!root.bar) return
-      if (b === Qt.LeftButton)
-        root.bar.run("omarchy-shell shell toggle omarchy.weather")
-      else if (b === Qt.MiddleButton)
-        root.bar.run("omarchy toggle nightlight")
-      else if (b === Qt.RightButton)
-        root.bar.run("omarchy theme bg next")
+      if (b === Qt.RightButton) {
+        if (root.bar) root.bar.run("omarchy toggle nightlight")
+      } else if (b === Qt.MiddleButton) {
+        root.refresh()
+      } else {
+        root.togglePanel()
+      }
     }
   }
 }

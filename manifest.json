@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "majesticio.desert-rhythm",
+  "id": "majesticio.desert-weather",
   "name": "Desert Rhythm",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "author": "majesticio",
-  "description": "A time-aware desert status widget with weather and Santa Fe shortcuts",
+  "description": "Live weather and forecast in a Santa Fe-inspired desert panel",
   "kinds": [
     "bar-widget"
   ],
@@ -13,7 +13,7 @@
   },
   "barWidget": {
     "displayName": "Desert Rhythm",
-    "description": "Time-aware desert phase with weather, wallpaper, and night-light controls",
+    "description": "Live conditions, desert phase, solar times, and a three-day forecast",
     "category": "Info",
     "allowMultiple": false,
     "defaultSection": "center"
