@@ -31,20 +31,14 @@ Panel {
   readonly property var days: report && report.weather ? report.weather.slice(0, 3) : []
   readonly property bool imperial: /^en[_-]US/.test(Qt.locale().name)
   readonly property int hour: now.getHours()
-  readonly property bool night: hour < 6 || hour >= 20
-
-  readonly property string phase: {
-    if (hour >= 5 && hour < 8) return "Dawn over the mesa"
-    if (hour >= 8 && hour < 17) return "High desert day"
-    if (hour >= 17 && hour < 20) return "Golden hour"
-    return "Desert night"
-  }
-  readonly property string phaseShort: {
-    if (hour >= 5 && hour < 8) return "Dawn"
-    if (hour >= 8 && hour < 17) return "High desert"
-    if (hour >= 17 && hour < 20) return "Golden hour"
-    return "Desert night"
-  }
+  readonly property int currentMinutes: hour * 60 + now.getMinutes()
+  readonly property bool solarTimesValid: sunriseMinutes >= 0 && sunsetMinutes > sunriseMinutes
+  readonly property bool sunUp: solarTimesValid
+    ? currentMinutes >= sunriseMinutes && currentMinutes < sunsetMinutes
+    : hour >= 6 && hour < 20
+  readonly property bool night: !sunUp
+  readonly property string phase: solarPhase(false)
+  readonly property string phaseShort: solarPhase(true)
 
   readonly property string temperature: current
     ? String(imperial ? current.temp_F : current.temp_C) : ""
@@ -68,9 +62,44 @@ Panel {
     && days[0].astronomy.length ? days[0].astronomy[0] : null
   readonly property string sunrise: astronomy ? astronomy.sunrise : "—"
   readonly property string sunset: astronomy ? astronomy.sunset : "—"
+  readonly property string moonrise: astronomy ? astronomy.moonrise : "—"
+  readonly property string moonset: astronomy ? astronomy.moonset : "—"
+  readonly property string moonPhase: astronomy && astronomy.moon_phase
+    ? astronomy.moon_phase : "Moon"
+  readonly property string moonIllumination: astronomy && astronomy.moon_illumination
+    ? astronomy.moon_illumination : "—"
+  readonly property int sunriseMinutes: parseTime(sunrise)
+  readonly property int sunsetMinutes: parseTime(sunset)
 
   function withAlpha(colorValue, opacityValue) {
     return Qt.rgba(colorValue.r, colorValue.g, colorValue.b, opacityValue)
+  }
+
+  function parseTime(value) {
+    var match = String(value || "").match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i)
+    if (!match) return -1
+    var parsedHour = parseInt(match[1], 10) % 12
+    if (match[3].toUpperCase() === "PM") parsedHour += 12
+    return parsedHour * 60 + parseInt(match[2], 10)
+  }
+
+  function solarPhase(shortLabel) {
+    if (!solarTimesValid) {
+      if (hour >= 5 && hour < 8) return shortLabel ? "Dawn" : "Dawn over the mesa"
+      if (hour >= 8 && hour < 17) return "High desert day"
+      if (hour >= 17 && hour < 20) return "Golden hour"
+      return "Desert night"
+    }
+    if (currentMinutes >= sunriseMinutes - 60 && currentMinutes < sunriseMinutes)
+      return "Blue hour"
+    if (currentMinutes >= sunriseMinutes && currentMinutes < sunriseMinutes + 90)
+      return shortLabel ? "Desert dawn" : "Sunrise over the mesa"
+    if (currentMinutes >= sunsetMinutes - 90 && currentMinutes < sunsetMinutes)
+      return "Golden hour"
+    if (currentMinutes >= sunsetMinutes && currentMinutes < sunsetMinutes + 60)
+      return "Adobe afterglow"
+    if (sunUp) return "High desert day"
+    return "Desert night"
   }
 
   function iconForCode(code, isNight) {
@@ -281,18 +310,34 @@ Panel {
               anchors.verticalCenter: parent.verticalCenter
               spacing: Style.space(8)
               Text {
-                text: "SUNRISE  " + root.sunrise
+                text: "MOON  " + root.moonPhase.toUpperCase()
                 color: root.mutedSand
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.bodySmall
               }
               Text {
-                text: "SUNSET   " + root.sunset
+                text: "RISE  " + root.moonrise + "  ·  SET  " + root.moonset
                 color: root.mutedSand
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.bodySmall
               }
             }
+          }
+
+          SolarArc {
+            width: parent.width
+            sunrise: root.sunrise
+            sunset: root.sunset
+            moonrise: root.moonrise
+            moonset: root.moonset
+            moonPhase: root.moonPhase
+            moonIllumination: root.moonIllumination
+            now: root.now
+            sand: root.sand
+            mutedSand: root.mutedSand
+            turquoise: root.turquoise
+            adobe: root.adobe
+            sky: root.cardFill
           }
 
           Row {

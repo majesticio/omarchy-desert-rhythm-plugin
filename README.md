@@ -3,12 +3,13 @@
 A live weather widget and detail panel designed as an optional companion to the
 [Santa Fe theme](https://github.com/majesticio/omarchy-santa-fe-theme).
 
-The bar shows current conditions, temperature, and one of four local-clock phases:
+The bar shows current conditions, temperature, and a phase calculated from the
+day's real sunrise and sunset:
 
-- Dawn
+- Blue hour and desert dawn
 - High desert day
 - Golden hour
-- Desert night
+- Adobe afterglow and desert night
 
 ## Actions
 
@@ -19,7 +20,9 @@ The bar shows current conditions, temperature, and one of four local-clock phase
 | Right click | Toggle Omarchy night light |
 
 The Santa Fe-styled panel includes current conditions, feels-like temperature,
-wind, humidity, sunrise and sunset, and a three-day forecast. Weather data is
+wind, humidity, and a three-day forecast. A live horizon carries the sun from
+today's actual sunrise to sunset, then becomes a star field with the moon's
+phase, illumination, moonrise, and moonset. Weather and astronomy data are
 fetched directly from wttr.in and refreshed every 15 minutes.
 
 ## Install
@@ -45,7 +48,7 @@ omarchy plugin remove majesticio.desert-weather
 ## Security
 
 Omarchy shell plugins run as user code inside the long-lived shell process.
-This plugin contains two QML files. It fetches weather data from wttr.in and
+This plugin contains three QML files. It fetches weather data from wttr.in and
 only invokes Omarchy's night-light command for the documented right-click action.
 
 ## License
