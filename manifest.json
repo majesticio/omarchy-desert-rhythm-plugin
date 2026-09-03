@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.majesticio.desert-weather",
   "name": "Desert Rhythm",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "author": "majesticio",
   "description": "Live weather and forecast in a Santa Fe-inspired desert panel",
   "kinds": [

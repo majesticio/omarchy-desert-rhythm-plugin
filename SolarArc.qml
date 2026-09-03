@@ -180,6 +180,7 @@ Item {
     Text {
       width: parent.width / 3
       text: "☀  " + root.sunrise
+      textFormat: Text.PlainText
       color: root.mutedSand
       font.pixelSize: 11
       horizontalAlignment: Text.AlignLeft
@@ -191,6 +192,7 @@ Item {
         : (root.moonAbove
           ? "☾  " + root.moonPhase.toUpperCase() + "  ·  " + root.moonIllumination + "%"
           : "MOON BELOW THE HORIZON")
+      textFormat: Text.PlainText
       color: root.daylight ? root.adobe : root.turquoise
       font.pixelSize: 10
       font.bold: true
@@ -200,6 +202,7 @@ Item {
     Text {
       width: parent.width / 3
       text: root.sunset + "  ☀"
+      textFormat: Text.PlainText
       color: root.mutedSand
       font.pixelSize: 11
       horizontalAlignment: Text.AlignRight

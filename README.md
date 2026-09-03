@@ -54,11 +54,15 @@ only invokes Omarchy's night-light command for the documented right-click action
 ## Dependencies
 
 - Omarchy's Quattro shell plugin runtime
-- `curl`, used for read-only HTTPS requests to `wttr.in`
+- `curl` at `/usr/bin/curl`, used for read-only HTTPS requests to `wttr.in`
 - Network access to `https://wttr.in`
 
 The plugin has no installer hooks, background service, package installation, or
 privileged commands.
+
+Weather responses are limited to 200,000 bytes and ten seconds before they reach
+the shell. All response-derived labels are rendered as plain text, and any
+in-flight fetch is stopped when the plugin is unloaded.
 
 ## License
 

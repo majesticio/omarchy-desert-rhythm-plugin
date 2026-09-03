@@ -149,9 +149,14 @@ Panel {
     return false
   }
 
+  Component.onDestruction: {
+    if (forecastProc.running) forecastProc.running = false
+  }
+
   Process {
     id: forecastProc
-    command: ["curl", "-fsS", "--max-time", "10", "https://wttr.in/?format=j1"]
+    command: ["/usr/bin/curl", "-fsS", "--max-time", "10", "--max-filesize", "200000",
+      "https://wttr.in/?format=j1"]
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: {
@@ -232,6 +237,7 @@ Panel {
               spacing: Style.space(3)
               Text {
                 text: "DESERT RHYTHM"
+                textFormat: Text.PlainText
                 color: root.turquoise
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.caption
@@ -240,6 +246,7 @@ Panel {
               }
               Text {
                 text: root.location.toUpperCase()
+                textFormat: Text.PlainText
                 color: root.mutedSand
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.bodySmall
@@ -258,6 +265,7 @@ Panel {
                 id: phaseText
                 anchors.centerIn: parent
                 text: root.phase
+                textFormat: Text.PlainText
                 color: root.sand
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.caption
@@ -272,6 +280,7 @@ Panel {
               width: Style.space(88)
               anchors.verticalCenter: parent.verticalCenter
               text: root.icon
+              textFormat: Text.PlainText
               color: root.adobe
               font.family: root.bar.fontFamily
               font.pixelSize: 68
@@ -283,6 +292,7 @@ Panel {
               Row {
                 Text {
                   text: root.temperature || "—"
+                  textFormat: Text.PlainText
                   color: root.sand
                   font.family: root.bar.fontFamily
                   font.pixelSize: 60
@@ -290,6 +300,7 @@ Panel {
                 }
                 Text {
                   text: root.temperature ? "°" + (root.imperial ? "F" : "C") : ""
+                  textFormat: Text.PlainText
                   color: root.mutedSand
                   font.family: root.bar.fontFamily
                   font.pixelSize: Style.font.display
@@ -299,6 +310,7 @@ Panel {
               }
               Text {
                 text: root.condition.toUpperCase()
+                textFormat: Text.PlainText
                 color: root.turquoise
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.body
@@ -311,12 +323,14 @@ Panel {
               spacing: Style.space(8)
               Text {
                 text: "MOON  " + root.moonPhase.toUpperCase()
+                textFormat: Text.PlainText
                 color: root.mutedSand
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.bodySmall
               }
               Text {
                 text: "RISE  " + root.moonrise + "  ·  SET  " + root.moonset
+                textFormat: Text.PlainText
                 color: root.mutedSand
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.bodySmall
@@ -363,6 +377,7 @@ Panel {
                   Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: modelData.title
+                    textFormat: Text.PlainText
                     color: root.mutedSand
                     font.family: root.bar.fontFamily
                     font.pixelSize: Style.font.caption
@@ -371,6 +386,7 @@ Panel {
                   Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: modelData.value
+                    textFormat: Text.PlainText
                     color: root.sand
                     font.family: root.bar.fontFamily
                     font.pixelSize: Style.font.title
@@ -406,6 +422,7 @@ Panel {
                   Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: root.dayIcon(modelData)
+                    textFormat: Text.PlainText
                     color: index === 0 ? root.adobe : root.turquoise
                     font.family: root.bar.fontFamily
                     font.pixelSize: Style.font.display
@@ -415,6 +432,7 @@ Panel {
                     spacing: Style.space(4)
                     Text {
                       text: root.dayName(modelData.date, index)
+                      textFormat: Text.PlainText
                       color: root.mutedSand
                       font.family: root.bar.fontFamily
                       font.pixelSize: Style.font.caption
@@ -424,6 +442,7 @@ Panel {
                       spacing: Style.space(7)
                       Text {
                         text: root.highFor(modelData)
+                        textFormat: Text.PlainText
                         color: root.sand
                         font.family: root.bar.fontFamily
                         font.pixelSize: Style.font.body
@@ -431,6 +450,7 @@ Panel {
                       }
                       Text {
                         text: root.lowFor(modelData)
+                        textFormat: Text.PlainText
                         color: root.mutedSand
                         font.family: root.bar.fontFamily
                         font.pixelSize: Style.font.body
@@ -446,6 +466,7 @@ Panel {
             visible: root.errorText !== ""
             width: parent.width
             text: root.errorText
+            textFormat: Text.PlainText
             color: root.adobe
             font.family: root.bar.fontFamily
             font.pixelSize: Style.font.bodySmall
@@ -455,6 +476,7 @@ Panel {
           Text {
             width: parent.width
             text: "LEFT: DETAILS   ·   MIDDLE: REFRESH   ·   RIGHT: NIGHT LIGHT"
+            textFormat: Text.PlainText
             color: root.mutedSand
             opacity: 0.65
             font.family: root.bar.fontFamily
